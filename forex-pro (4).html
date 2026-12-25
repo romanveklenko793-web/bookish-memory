@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FOREX PRO</title>
+<meta name="claude:search" content="FOREX PRO is a dark, violet-accented Telegram Mini App interface for Forex traders, in Ukrainian. It has an animated decorative candlestick background, calm synthesized music, a home dashboard with market sessions, a chart screen with pair and timeframe selection, a signals list and a profile. No live quotes or signals are connected.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080B14;--card:#111827;--alt:#171D2B;--ac:#8157FF;--tx:#fff;--mut:#8D96A8;--up:#22C55E;--dn:#F0525B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:400 14px/1.45 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:480px;margin:auto;padding:18px 16px 96px}
+button,select{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+[hidden]{display:none!important}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:.04em;margin-bottom:22px}
+.logo b{color:var(--ac)}
+h1{font-size:24px;font-weight:800;margin-bottom:4px}
+h2{font-size:16px;font-weight:800;margin:24px 0 10px}
+.mut{color:var(--mut)}
+.card{background:var(--card);border-radius:16px;padding:16px}
+.hero{margin-top:18px;border-top:2px solid var(--ac)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.list{padding:2px 16px}
+.list>*{width:100%;padding:13px 0;text-align:left;border-bottom:1px solid var(--alt)}
+.list>:last-child{border:0}
+.ses{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.ses div{background:var(--alt);border-radius:10px;padding:8px 2px;text-align:center;font-size:12px;color:var(--mut)}
+.ses .on{color:var(--tx)}
+.ses span{display:block;font-size:11px}
+.ses .on span{color:var(--up)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.quick button{background:var(--alt);border-radius:12px;padding:14px 4px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px;margin:14px 0}
+.chips button{flex:1 0 auto;background:var(--card);border-radius:10px;padding:9px 12px;font-weight:600;color:var(--mut)}
+.chips button[aria-pressed=true]{background:var(--ac);color:var(--tx)}
+.chart{height:310px;border-radius:16px;background:var(--card) linear-gradient(var(--alt) 1px,transparent 1px) 0 0/100% 52px;position:relative;display:grid;place-content:center;text-align:center;padding:20px}
+.chart strong{display:block;font-size:16px}
+.chart small{position:absolute;top:12px;left:14px;font-weight:800;font-size:13px}
+.empty{text-align:center;padding:36px 20px}
+.tag{font-weight:800;font-size:12px;border-radius:6px;padding:3px 8px;background:var(--alt)}
+.BUY{color:var(--up)}.SELL{color:var(--dn)}
+.primary{background:var(--ac);border-radius:10px;padding:10px 18px;font-weight:600;margin-top:14px}
+select{background:var(--alt);border-radius:8px;padding:6px 8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--alt);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{padding:9px 0 8px;font-size:11px;font-weight:600;color:var(--mut)}
+nav svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current]{color:var(--ac)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.card,.chart{background-color:rgba(17,24,39,.8);border:1px solid rgba(129,87,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero{border-top:2px solid var(--ac);box-shadow:0 12px 40px rgba(129,87,255,.22)}
+button{transition:transform .18s,background-color .25s,box-shadow .25s,color .25s}
+button:active{transform:scale(.95)}
+.quick button{background:rgba(23,29,43,.9);border:1px solid rgba(129,87,255,.4);box-shadow:0 4px 18px rgba(129,87,255,.15)}
+.chips button[aria-pressed=true],.primary{background:var(--ac);box-shadow:0 6px 20px rgba(129,87,255,.45)}
+.list button:active{transform:scale(.98)}
+nav{background:rgba(17,24,39,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav svg{transition:transform .25s}
+nav [aria-current] svg{transform:translateY(-2px) scale(1.15);filter:drop-shadow(0 0 6px #8157FF)}
+#snd{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,calc(50% - 224px));background:var(--alt);border:1px solid rgba(129,87,255,.4);border-radius:20px;padding:6px 13px;font-size:12px;font-weight:600}
+section>*{animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+section>:nth-child(2){animation-delay:.05s}section>:nth-child(3){animation-delay:.1s}section>:nth-child(4){animation-delay:.15s}section>:nth-child(n+5){animation-delay:.2s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 45%,#1d1540,#080B14 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:out .5s 3s forwards}
+.splash section>*{animation:none}
+#splash .mark{width:112px;height:112px;border-radius:28px;background:#8157FF;animation:pop .8s cubic-bezier(.2,1.4,.4,1) both,glow 1.6s .8s ease-in-out infinite alternate}
+.mark g{transform-box:fill-box;transform-origin:bottom;animation:rise .6s cubic-bezier(.2,1.3,.4,1) both}
+#splash .name{display:flex;font-size:36px;font-weight:800;letter-spacing:.08em}
+.name i{font-style:normal;white-space:pre;animation:in .5s both}
+.name i:nth-child(n+7){color:#8157FF;text-shadow:0 0 18px rgba(129,87,255,.8)}
+#splash p{color:var(--mut);animation:in .6s 1.3s both}
+.bar{width:180px;height:3px;border-radius:3px;background:var(--alt);overflow:hidden}
+.bar div{height:100%;background:#8157FF;transform-origin:left;animation:fill 3s .1s cubic-bezier(.4,0,.2,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-12deg)}}
+@keyframes glow{from{box-shadow:0 0 25px rgba(129,87,255,.4)}to{box-shadow:0 0 65px rgba(129,87,255,.9)}}
+@keyframes rise{from{opacity:0;transform:scaleY(0)}}
+@keyframes fill{from{transform:scaleX(0)}}
+@keyframes out{to{opacity:0;transform:scale(1.06);visibility:hidden}}
+.card,.chart{border:1px solid transparent;border-radius:22px;background:linear-gradient(160deg,rgba(29,32,58,.92),rgba(17,24,39,.88)) padding-box,linear-gradient(140deg,rgba(129,87,255,.75),rgba(129,87,255,.08) 45%,rgba(129,87,255,.4)) border-box;box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 24px rgba(129,87,255,.1)}
+main{padding-bottom:120px}
+h1{font-size:30px;background:linear-gradient(90deg,#fff,#b9a3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:18px}
+.list>:not(:last-child){border-bottom:1px solid rgba(129,87,255,.14)}
+button.row::after{content:'›';color:#a98dff;font-size:24px;line-height:1}
+button.row>span:last-child{margin-left:auto}
+.quick button,.chips button{border-radius:16px;border:1px solid rgba(129,87,255,.35);background:linear-gradient(160deg,#232645,#131a2b)}
+.chips button[aria-pressed=true],.primary,.opts [aria-pressed=true]{background:linear-gradient(135deg,#9d7bff,#6a3df0);color:#fff;border:1px solid #b9a3ff;box-shadow:0 6px 24px rgba(129,87,255,.55)}
+.primary{border-radius:16px;padding:13px 24px}
+nav{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);padding:0;border:1px solid rgba(129,87,255,.35);border-radius:26px;max-width:456px;margin:auto;box-shadow:0 10px 36px rgba(0,0,0,.55),0 0 24px rgba(129,87,255,.2)}
+nav [aria-current]{color:#b9a3ff}
+.val{margin-left:auto;background:rgba(129,87,255,.2);border-radius:10px;padding:5px 12px;font-weight:800;color:#cbbaff}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(4,6,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:flex-end;animation:fade .25s}
+.panel{width:100%;max-width:480px;margin:auto auto 0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 24px);border-radius:30px 30px 0 0;border-top:1px solid #8157FF;background:linear-gradient(180deg,#201a45,#0d1120 70%);box-shadow:0 -12px 50px rgba(129,87,255,.4);animation:up .4s cubic-bezier(.2,.9,.25,1)}
+.grip{width:44px;height:4px;border-radius:4px;background:#8157FF;margin:0 auto}
+.opts{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px}
+.opts button{padding:18px 6px;font-weight:800;font-size:16px;border-radius:18px;border:1px solid rgba(129,87,255,.3);background:rgba(255,255,255,.04);animation:in .4s both}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div id="splash" role="img" aria-label="FOREX PRO">
+<svg class="mark" viewBox="0 0 26 26" stroke="#fff"><g style="animation-delay:.3s"><path d="M8 8v12" stroke-width="1"/><path d="M8 11v6" stroke-width="3.5"/></g><g style="animation-delay:.5s"><path d="M13 5v14" stroke-width="1"/><path d="M13 8v8" stroke-width="3.5"/></g><g style="animation-delay:.7s"><path d="M18 7v13" stroke-width="1"/><path d="M18 9v7" stroke-width="3.5"/></g></svg>
+<div class="name"></div>
+<p>Ваш простір для Forex</p>
+<div class="bar"><div></div></div>
+</div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<button id="snd" type="button">♪ Музика</button>
+<main>
+<div class="logo">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8157FF"/><path d="M8 6v14M13 4v14M18 7v13" stroke="#fff" stroke-width="1.5"/><path d="M8 11v6M13 7v7M18 10v6" stroke="#fff" stroke-width="4"/></svg>
+<span>FOREX <b>PRO</b></span></div>
+
+<section id="home">
+<h1 id="hello">Вітаємо</h1>
+<p class="mut" id="date"></p>
+<div class="card hero">
+<div class="row"><strong>Forex Market</strong><span class="tag" id="market"></span></div>
+<div class="ses" id="sessions"></div>
+<p class="mut" style="font-size:12px;margin-top:10px">Сесії за стандартним розкладом, без урахування свят</p>
+</div>
+<h2>Популярні пари</h2>
+<div class="card list" id="popular"></div>
+<h2>Останні сигнали</h2>
+<div class="card"><strong>Сигналів поки немає</strong><p class="mut">Нові торгові ідеї з’являться тут після підключення джерела.</p></div>
+<h2>Швидкий доступ</h2>
+<div class="quick"><button data-go="charts">Графіки</button><button data-go="signals">Сигнали</button><button data-go="profile">Профіль</button></div>
+</section>
+
+<section id="charts" hidden>
+<h1>Графіки</h1>
+<div class="chips" id="pairs" role="group" aria-label="Валютна пара"></div>
+<div class="chart"><small id="label"></small><div><strong>Свічковий графік</strong><span class="mut">З’явиться після підключення котирувань</span></div></div>
+<div class="chips" id="frames" role="group" aria-label="Таймфрейм"></div>
+</section>
+
+<section id="signals" hidden>
+<h1>Сигнали</h1>
+<p class="mut">Торгові ідеї: пара, напрямок, час і статус</p>
+<div class="chips" id="filters" role="group" aria-label="Напрямок"></div>
+<div id="ideas"></div>
+</section>
+
+<section id="profile" hidden>
+<h1 id="name">Трейдер</h1>
+<p class="mut">Профіль FOREX PRO</p>
+<h2>Налаштування</h2>
+<div class="card list">
+<button type="button" class="row" id="defPair">Основна пара <span class="val"></span></button>
+<button type="button" class="row" id="defFrame">Основний таймфрейм <span class="val"></span></button>
+</div>
+<h2>Підключення</h2>
+<div class="card list">
+<div class="row">Брокер <span class="mut">Не підключено</span></div>
+<div class="row">Котирування <span class="mut">Twelve Data</span></div>
+<div class="row">Сигнали <span class="mut">Не підключено</span></div>
+</div>
+</section>
+</main>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden><div class="panel"><div class="grip"></div><h2 id="sheetTitle"></h2><div class="opts" id="opts"></div></div></div>
+<nav aria-label="Головна навігація"><div id="tabs"></div></nav>
+<script>
+const $=id=>document.getElementById(id);
+const PAIRS=['EUR/USD','GBP/USD','USD/JPY','USD/CHF','AUD/USD'];
+const NAMES=['Євро / долар США','Фунт / долар США','Долар США / єна','Долар США / франк','Австралійський долар / долар США'];
+const FRAMES=['M1','M5','M15','M30','H1','H4'];
+// Майбутні сигнали: {pair:'EUR/USD',side:'BUY'|'SELL',time:'…',status:'…'}
+const SIGNALS=[];
+const load=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let pair=load('pair',PAIRS[0]),frame=load('frame','M15'),filter='Усі';
+
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#080B14');tg.setBackgroundColor('#080B14')}catch(e){}}
+const user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+const h=new Date().getHours();
+$('hello').textContent=(h<5?'Доброї ночі':h<12?'Доброго ранку':h<18?'Добрий день':'Добрий вечір')+(user?', '+user.first_name:'');
+if(user)$('name').textContent=user.first_name;
+$('date').textContent=new Date().toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'});
+
+function zone(tz){
+ const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+ const get=t=>p.find(x=>x.type===t).value;
+ return{day:get('weekday'),hour:+get('hour')};
+}
+function market(){
+ const ny=zone('America/New_York');
+ const open=!(ny.day==='Sat'||(ny.day==='Fri'&&ny.hour>=17)||(ny.day==='Sun'&&ny.hour<17));
+ $('market').textContent=open?'Відкритий':'Закритий';
+ $('market').className='tag '+(open?'BUY':'SELL');
+ $('sessions').innerHTML=[['Сідней','Australia/Sydney',7,16],['Токіо','Asia/Tokyo',9,18],['Лондон','Europe/London',8,17],['Нью-Йорк','America/New_York',8,17]].map(([n,tz,a,b])=>{
+  const z=zone(tz),on=open&&z.hour>=a&&z.hour<b&&z.day!=='Sat'&&z.day!=='Sun';
+  return `<div class="${on?'on':''}">${n}<span>${on?'відкрита':'закрита'}</span></div>`}).join('');
+}
+
+function chips(id,items,current,pick){
+ $(id).innerHTML=items.map(v=>`<button aria-pressed="${v===current}">${v}</button>`).join('');
+ [...$(id).children].forEach((b,i)=>b.onclick=()=>pick(items[i]));
+}
+function charts(){
+ chips('pairs',PAIRS,pair,v=>{pair=v;charts()});
+ chips('frames',FRAMES,frame,v=>{frame=v;charts()});
+ $('label').textContent=pair+', '+frame;
+}
+function signals(){
+ chips('filters',['Усі','BUY','SELL'],filter,v=>{filter=v;signals()});
+ const list=SIGNALS.filter(s=>filter==='Усі'||s.side===filter);
+ $('ideas').innerHTML=list.length?list.map(s=>`<div class="card row" style="margin-bottom:8px"><div><strong>${s.pair}</strong><div class="mut">${s.time}</div></div><span class="tag ${s.side}">${s.side}</span><span class="mut">${s.status}</span></div>`).join('')
+ :`<div class="card empty"><strong>${filter==='Усі'?'Торгових ідей поки немає':'Ідей '+filter+' поки немає'}</strong><p class="mut">Тут з’являтимуться сигнали після підключення джерела.</p><button class="primary">Відкрити графіки</button></div>`;
+ const b=$('ideas').querySelector('button');if(b)b.onclick=()=>go('charts');
+}
+
+$('popular').innerHTML=PAIRS.map((p,i)=>`<button class="row" data-pair="${p}"><span><strong>${p}</strong><br><span class="mut">${NAMES[i]}</span></span><span class="mut" aria-label="Немає котирування">—</span></button>`).join('');
+$('popular').onclick=e=>{const b=e.target.closest('[data-pair]');if(b){pair=b.dataset.pair;charts();go('charts')}};
+
+const closeSheet=()=>$('sheet').hidden=true;
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+[['defPair',PAIRS,'pair','Основна пара',2],['defFrame',FRAMES,'frame','Основний таймфрейм',3]].forEach(([id,list,key,title,n])=>{
+ const val=$(id).querySelector('.val');val.textContent=key==='pair'?pair:frame;
+ $(id).onclick=()=>{
+  $('sheetTitle').textContent=title;$('opts').style.setProperty('--n',n);
+  $('opts').innerHTML=list.map((v,i)=>`<button type="button" aria-pressed="${v===val.textContent}" style="animation-delay:${i*.04}s">${v}</button>`).join('');
+  [...$('opts').children].forEach((b,i)=>b.onclick=()=>{const v=list[i];val.textContent=v;save(key,v);if(key==='pair')pair=v;else frame=v;charts();closeSheet()});
+  $('sheet').hidden=false;
+ };
+});
+addEventListener('hashchange',closeSheet);
+
+const TABS=[['home','Головна','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['charts','Графіки','M7 3v18M17 3v18M5 7h4v9H5zM15 9h4v7h-4z'],['signals','Сигнали','M13 3L5 14h6l-1 7 9-12h-6z'],['profile','Профіль','M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6']];
+$('tabs').innerHTML=TABS.map(([id,n,d])=>`<button data-go="${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join('');
+function show(){
+ const id=TABS.some(t=>'#'+t[0]===location.hash)?location.hash.slice(1):'home';
+ TABS.forEach(([t])=>$(t).hidden=t!==id);
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.go===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ scrollTo(0,0);
+}
+function go(id){location.hash=id}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+addEventListener('hashchange',show);
+market();setInterval(market,60000);charts();signals();show();
+
+// Декоративний фон зі свічками (не ринкові дані)
+const cv=$('bg'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,candles=[],off=0,last=0,price=.55;
+function candle(){const o=price;price=Math.min(.8,Math.max(.25,o+(Math.random()-.5)*.11));return{o,c:price,hi:Math.max(o,price)+Math.random()*.04,lo:Math.min(o,price)-Math.random()*.04}}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);while(candles.length<W/18+2)candles.push(candle());paint()}
+function paint(){cx.clearRect(0,0,W,H);candles.forEach((k,i)=>{const x=i*18-off,y=v=>H*(1-v);cx.fillStyle=cx.strokeStyle=k.c>=k.o?'rgba(34,197,94,.2)':'rgba(240,82,91,.2)';cx.beginPath();cx.moveTo(x+5,y(k.hi));cx.lineTo(x+5,y(k.lo));cx.stroke();cx.fillRect(x,y(Math.max(k.o,k.c)),10,Math.max(2,Math.abs(k.c-k.o)*H))})}
+function tick(t){off+=Math.min(t-last,50)*.012;last=t;if(off>=18){off-=18;candles.shift();candles.push(candle())}paint();requestAnimationFrame(tick)}
+addEventListener('resize',size);size();if(!still)requestAnimationFrame(tick);
+
+// Спокійна мелодія, синтезується в браузері
+let ac,out,next=0,step=0,muted=load('mute','0')==='1';
+const CHORDS=[[220,261.6,329.6,392],[174.6,220,261.6,329.6],[261.6,329.6,392,493.9],[196,246.9,293.7,392]];
+function note(f,t,len,vol){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+len*.25);g.gain.linearRampToValueAtTime(0,t+len);o.connect(g);g.connect(out);o.start(t);o.stop(t+len)}
+function play(){if(!ac||ac.state!=='running'||muted)return;if(next<ac.currentTime)next=ac.currentTime+.1;if(next>ac.currentTime+1)return;const c=CHORDS[step++%4];c.forEach(f=>note(f/2,next,6,.05));[0,2,1,3,2].forEach((n,i)=>note(c[n]*2,next+i,2.2,.035));next+=5}
+const label=()=>{const on=!muted&&ac&&ac.state==='running';$('snd').textContent=on?'♪ Увімкнено':'♪ Вимкнено';$('snd').setAttribute('aria-pressed',!!on)};
+function start(){const A=window.AudioContext||window.webkitAudioContext;if(muted||!A)return label();if(!ac){ac=new A();out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);ac.onstatechange=label}ac.resume().then(()=>{play();label()})}
+$('snd').onclick=()=>{const on=!muted&&ac&&ac.state==='running';muted=!!on;save('mute',muted?'1':'0');if(muted){ac.suspend();label()}else start()};
+['click','touchend','keydown'].forEach(e=>addEventListener(e,ev=>{if(!ev.target.closest||!ev.target.closest('#snd'))if(!ac||ac.state!=='running')start()}));
+document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():start()});
+setInterval(play,500);label();start();
+
+// Вітальний банер, 3,5 секунди
+document.body.classList.add('splash');
+document.querySelector('#splash .name').innerHTML=[...'FOREX PRO'].map((l,i)=>`<i style="animation-delay:${.6+i*.07}s">${l}</i>`).join('');
+setTimeout(()=>{$('splash').remove();document.body.classList.remove('splash')},3500);
+</script>
+<script>
+// Живі котирування через наш сервер. Ключ API тут не потрібен.
+PAIRS.push('USD/CAD','NZD/USD','EUR/GBP');
+NAMES.push('Долар США / канадський долар','Новозеландський долар / долар США','Євро / фунт');
+FRAMES.push('D1');
+const dec = p => p.includes('JPY') ? 3 : 5;
+
+$('popular').innerHTML = PAIRS.map((p,i) => `<button class="row" data-pair="${p}"><span><strong>${p}</strong><br><span class="mut">${NAMES[i]}</span></span><span class="q mut" style="text-align:right">—</span></button>`).join('');
+$('popular').insertAdjacentHTML('beforebegin', '<p class="status mut" role="status" style="margin-bottom:8px"></p>');
+document.querySelector('#charts h1').insertAdjacentHTML('afterend', '<p class="status mut" role="status"></p>');
+const chartBox = document.querySelector('.chart');
+chartBox.style.cssText = 'display:block;padding:36px 8px 8px';
+chartBox.innerHTML = '<small id="label"></small><canvas id="plot" style="width:100%;height:100%"></canvas><div id="msg" class="mut" style="position:absolute;left:16px;right:16px;bottom:12px;text-align:center"></div>';
+
+function status(text, detail = '') {
+  document.querySelectorAll('.status').forEach(e => e.textContent = `● ${text}${detail ? ': ' + detail : ''}`);
+}
+// Якщо відкриваєте файл з телефону, впишіть адресу сервера: 'https://ваш-сервер.onrender.com/'
+const API = '';
+async function api(url) {
+  let res, data;
+  try { res = await fetch(API + url, { signal: AbortSignal.timeout(12000) }); data = await res.json(); }
+  catch (e) { throw new Error('немає зв’язку з сервером'); }
+  if (!res.ok) throw new Error(data.message);
+  return data;
+}
+const clock = ms => new Date(ms).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+
+async function updateQuotes() {
+  status('Оновлення...');
+  try {
+    const d = await api('api/quotes');
+    for (const q of d.quotes) {
+      const el = document.querySelector(`[data-pair="${q.symbol}"] .q`);
+      if (q.price === null) { el.textContent = '—'; continue; }
+      el.innerHTML = `<strong style="color:#fff">${q.price.toFixed(dec(q.symbol))}</strong><br><span class="${q.change >= 0 ? 'BUY' : 'SELL'}">${q.change >= 0 ? '+' : ''}${q.change.toFixed(2)}%</span>`;
+    }
+    if (d.stale) status('Помилка', `${d.warning}. Ціни станом на ${clock(d.fetchedAt)}`);
+    else if (d.quotes.some(q => q.delayed)) status('Затримка', 'дані постачальника запізнюються');
+    else status('Онлайн', `дані на ${clock(d.fetchedAt)}${d.quotes.some(q => q.marketOpen === false) ? ', ринок закритий' : ''}`);
+  } catch (e) { status('Помилка', e.message); }
+}
+
+let candles = [], ticket = 0;
+function draw() {
+  const cv = $('plot'), w = cv.clientWidth, h = cv.clientHeight, r = devicePixelRatio || 1;
+  if (!w) return;
+  cv.width = w * r; cv.height = h * r;
+  const g = cv.getContext('2d'); g.scale(r, r);
+  if (!candles.length) return;
+  const max = Math.max(...candles.map(c => c.high)), min = Math.min(...candles.map(c => c.low));
+  const y = v => 8 + (max - v) / (max - min || 1) * (h - 16), step = (w - 56) / candles.length;
+  candles.forEach((c, i) => {
+    const x = i * step + step / 2;
+    g.fillStyle = c.close >= c.open ? '#22C55E' : '#F0525B';
+    g.fillRect(x - .5, y(c.high), 1, y(c.low) - y(c.high));
+    g.fillRect(x - step * .35, y(Math.max(c.open, c.close)), step * .7, Math.max(1, Math.abs(y(c.open) - y(c.close))));
+  });
+  g.fillStyle = '#8D96A8'; g.font = '10px sans-serif';
+  [max, (max + min) / 2, min].forEach((v, i) => g.fillText(v.toFixed(dec(pair)), w - 50, [14, h / 2, h - 6][i]));
+}
+async function updateCandles(clear) {
+  const mine = ++ticket;
+  if (clear) { candles = []; draw(); $('msg').textContent = 'Завантаження...'; }
+  try {
+    const d = await api(`api/candles?symbol=${encodeURIComponent(pair)}&interval=${frame}`);
+    if (mine !== ticket) return;
+    candles = d.candles; draw();
+    $('msg').textContent = d.stale ? `Старі дані: ${d.warning}` : '';
+  } catch (e) { if (mine === ticket) $('msg').textContent = 'Помилка: ' + e.message; }
+}
+
+charts = function () {
+  chips('pairs', PAIRS, pair, v => { pair = v; charts(); });
+  chips('frames', FRAMES, frame, v => { frame = v; charts(); });
+  $('label').textContent = pair + ', ' + frame;
+  if (location.hash === '#charts') updateCandles(true);
+};
+const onChart = () => location.hash === '#charts';
+addEventListener('hashchange', () => { if (onChart()) charts(); });
+addEventListener('resize', draw);
+setInterval(() => {
+  if (document.hidden) return;
+  updateQuotes();
+  if (onChart()) updateCandles(false);
+}, 60000);
+charts(); updateQuotes();
+</script>
+</body>
+</html>
